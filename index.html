@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equivalence Lab — GenLayer Intelligent Contract designer</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><div class="logo">⚖️</div><div><h1>Equivalence Lab</h1><p>Design the agreement rule before you deploy the Intelligent Contract.</p></div>
+<a href="https://docs.genlayer.com" target="_blank" rel="noreferrer">GenLayer docs ↗</a></header>
+<main>
+<section class="card"><h2>1 · Pick a subjective decision</h2><div id="templates" class="chips"></div>
+<label>Contract name<input id="name" value="Grant Milestone Judge"></label>
+<label>Yes / no question<textarea id="question" rows="2"></textarea></label>
+<label>Public evidence URL<input id="evidence"></label>
+<label>Hard criteria — one observable fact per line<textarea id="criteria" rows="5"></textarea></label>
+<div class="grid"><label>Approve threshold <b id="thrVal"></b><input id="threshold" type="range" min="40" max="95" value="65"></label>
+<label>Score tolerance <b id="tolVal"></b><input id="tolerance" type="range" min="0" max="40" value="15"></label>
+<label>Validators<input id="validators" type="number" min="1" max="21" value="5"></label></div></section>
+<section class="card"><h2>2 · Consensus readiness</h2><div class="score"><span id="score">–</span><small>/100</small></div>
+<div class="bar"><i id="bar"></i></div><ul id="warnings"></ul>
+<h3>Equivalence test vectors</h3><div id="vectors"></div>
+<p class="note">Validators need not produce identical wording. They must reach the same decision, with scores inside your tolerance — that is GenLayer's Equivalence Principle made explicit.</p></section>
+<section class="card wide"><h2>3 · Generated Intelligent Contract</h2>
+<div class="actions"><button id="copy">Copy Python</button><button id="download">Download .py</button><span id="copied"></span></div>
+<pre id="code"></pre></section>
+</main><footer>Built for GenLayer Builders · Leader proposes, validators independently re-run, equivalence settles.</footer>
+<script src="logic.js"></script><script src="app.js"></script></body></html>

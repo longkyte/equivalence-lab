@@ -1,0 +1,11 @@
+const assert=require("assert");
+const {TEMPLATES,evaluateDesign,equivalent,generateContract,className}=require("./logic.js");
+const good={name:"Grant Milestone Judge",...TEMPLATES.grant,threshold:65,tolerance:15,validators:5};
+assert.strictEqual(evaluateDesign(good).score,100);
+assert.ok(evaluateDesign({...good,evidence:"",criteria:["ok"]}).score<70);
+assert.ok(equivalent({approved:true,score:80},{approved:true,score:65},15));
+assert.ok(!equivalent({approved:true,score:80},{approved:false,score:80},15));
+const code=generateContract(good);
+for(const s of ["py-genlayer:latest","gl.nondet.web.render","gl.nondet.exec_prompt","gl.vm.run_nondet","class GrantMilestoneJudge"])assert.ok(code.includes(s),s);
+assert.strictEqual(className("my judge!"),"MyJudge");
+console.log("Equivalence Lab checks passed");
